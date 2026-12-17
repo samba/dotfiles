@@ -94,3 +94,13 @@ if command -v vim >/dev/null ; then
     alias retab="ex +'set ts=4 tw=4 et' +'bufdo retab' -scxa"
 fi
 
+if command -v codex >/dev/null ; then
+    alias cdxr="codex --ask-for-approval on-request  --sandbox workspace-write --add-dir $(git rev-parse --show-toplevel) --cd ${PWD}"
+    alias cdxa="codex --approve-for-me --add-dir $(git rev-parse --show-toplevel) --cd ${PWD}"
+
+elif command -v claude >/dev/null; then
+    alias cdxr="claude --permission-mode plan --add-dir $(git rev-parse --show-toplevel)"
+    alias cdxa="claude --permission-mode auto --add-dir $(git rev-parse --show-toplevel)"
+fi
+
+
