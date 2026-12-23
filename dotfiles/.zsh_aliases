@@ -95,12 +95,12 @@ if command -v vim >/dev/null ; then
 fi
 
 if command -v codex >/dev/null ; then
-    alias cdxr="codex --ask-for-approval on-request  --sandbox workspace-write --add-dir $(git rev-parse --show-toplevel) --add-dir $(go env GOCACHE) --cd ${PWD}"
-    alias cdxa="codex --approve-for-me --add-dir $(git rev-parse --show-toplevel) --add-dir $(go env GOCACHE) --cd ${PWD}"
+    alias cdxr="codex --ask-for-approval on-request  --sandbox workspace-write --add-dir \$(git rev-parse --show-toplevel) --add-dir \$(go env GOCACHE) --cd \${PWD}"
+    alias cdxa="codex --approve-for-me --add-dir \$(git rev-parse --show-toplevel) --add-dir \$(go env GOCACHE) --cd \${PWD}"
 
 elif command -v claude >/dev/null; then
-    alias cdxr="claude --permission-mode plan --add-dir $(git rev-parse --show-toplevel) --add-dir $(go env GOCACHE)"
-    alias cdxa="claude --permission-mode auto --add-dir $(git rev-parse --show-toplevel) --add-dir $(go env GOCACHE)"
+    alias cdxr="claude --permission-mode plan --add-dir \$(git rev-parse --show-toplevel) --add-dir \$(go env GOCACHE)"
+    alias cdxa="claude --permission-mode auto --add-dir \$(git rev-parse --show-toplevel) --add-dir \$(go env GOCACHE)"
 fi
 
 
