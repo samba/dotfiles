@@ -42,8 +42,6 @@ dotfiles:  ## Install the dotfiles
 	$(MAKE) @pythonconfig
 	$(MAKE) @vimconfig
 	$(MAKE) @shellsetup
-	$(MAKE) @gosetup
-	$(MAKE) @rustsetup
 	@echo "OK all done!"
 
 .PHONY: @sync_dotfiles
@@ -182,7 +180,7 @@ export GO111MODULE := on
 
 
 .PHONY: @install_packages
-@install_packages: generated/packages.sh generated/roles.txt | @install_repositories
+@install_packages: generated/packages.sh generated/roles.txt | @install_repositories  @gosetup @rustsetup
 	echo "$(SYSTEM) $(LINUX_DISTRO)"
 ifeq ($(SYSTEM),Darwin)
 	bash macos/setup.sh install "$$(cat generated/roles.txt)"
